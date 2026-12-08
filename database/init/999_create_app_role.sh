@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+
+psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" \
+  --set=app_db_name="$POSTGRES_DB" --set=app_db_user="$APP_DB_USER" --set=app_db_password="$APP_DB_PASSWORD" <<'SQL'
+CREATE ROLE :"app_db_user" LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT PASSWORD :'app_db_password';
+GRANT CONNECT ON DATABASE :"app_db_name" TO :"app_db_user";
+GRANT USAGE ON SCHEMA restaurant TO :"app_db_user";
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA restaurant TO :"app_db_user";
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA restaurant TO :"app_db_user";
+GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA restaurant TO :"app_db_user";
+ALTER DEFAULT PRIVILEGES IN SCHEMA restaurant GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO :"app_db_user";
+ALTER DEFAULT PRIVILEGES IN SCHEMA restaurant GRANT USAGE, SELECT ON SEQUENCES TO :"app_db_user";
+ALTER DEFAULT PRIVILEGES IN SCHEMA restaurant GRANT EXECUTE ON FUNCTIONS TO :"app_db_user";
+SQL
