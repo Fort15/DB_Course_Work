@@ -1,5 +1,7 @@
 BEGIN;
 
+SET search_path = restaurant, public;
+
 ALTER TABLE employees
 ADD COLUMN job_title varchar(50);
 
