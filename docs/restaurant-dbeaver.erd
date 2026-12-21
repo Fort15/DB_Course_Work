@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<diagram version="1" name="Курсовой проект — сеть ресторанов" time="2026-11-13">
+  <entities>
+    <data-source id="postgres-jdbc-1a164f84c4c-203886829984fed7">
+      <entity id="1" name="restaurants" fq-name="restaurant.restaurants" x="50" y="80" attributeVisibility="ALL"><path name="restaurant" /><path name="restaurant_course" /></entity>
+      <entity id="2" name="employees" fq-name="restaurant.employees" x="500" y="80" attributeVisibility="ALL"><path name="restaurant" /><path name="restaurant_course" /></entity>
+      <entity id="3" name="dining_tables" fq-name="restaurant.dining_tables" x="950" y="80" attributeVisibility="ALL"><path name="restaurant" /><path name="restaurant_course" /></entity>
+      <entity id="4" name="customers" fq-name="restaurant.customers" x="1400" y="80" attributeVisibility="ALL"><path name="restaurant" /><path name="restaurant_course" /></entity>
+      <entity id="5" name="reservations" fq-name="restaurant.reservations" x="1850" y="80" attributeVisibility="ALL"><path name="restaurant" /><path name="restaurant_course" /></entity>
+      <entity id="6" name="audit_log" fq-name="restaurant.audit_log" x="2300" y="80" attributeVisibility="ALL"><path name="restaurant" /><path name="restaurant_course" /></entity>
+      <entity id="7" name="menu_categories" fq-name="restaurant.menu_categories" x="50" y="520" attributeVisibility="ALL"><path name="restaurant" /><path name="restaurant_course" /></entity>
+      <entity id="8" name="menu_items" fq-name="restaurant.menu_items" x="500" y="520" attributeVisibility="ALL"><path name="restaurant" /><path name="restaurant_course" /></entity>
+      <entity id="9" name="restaurant_menu_items" fq-name="restaurant.restaurant_menu_items" x="950" y="520" attributeVisibility="ALL"><path name="restaurant" /><path name="restaurant_course" /></entity>
+      <entity id="10" name="orders" fq-name="restaurant.orders" x="1400" y="520" attributeVisibility="ALL"><path name="restaurant" /><path name="restaurant_course" /></entity>
+      <entity id="11" name="order_items" fq-name="restaurant.order_items" x="1850" y="520" attributeVisibility="ALL"><path name="restaurant" /><path name="restaurant_course" /></entity>
+      <entity id="12" name="payments" fq-name="restaurant.payments" x="2300" y="520" attributeVisibility="ALL"><path name="restaurant" /><path name="restaurant_course" /></entity>
+    </data-source>
+  </entities>
+  <relations>
+    <relation name="employees_restaurant_id_fkey" type="fk" fq-name="restaurant.employees.employees_restaurant_id_fkey" pk-ref="1" fk-ref="2" />
+    <relation name="dining_tables_restaurant_id_fkey" type="fk" fq-name="restaurant.dining_tables.dining_tables_restaurant_id_fkey" pk-ref="1" fk-ref="3" />
+    <relation name="reservations_table_id_fkey" type="fk" fq-name="restaurant.reservations.reservations_table_id_fkey" pk-ref="3" fk-ref="5" />
+    <relation name="reservations_customer_id_fkey" type="fk" fq-name="restaurant.reservations.reservations_customer_id_fkey" pk-ref="4" fk-ref="5" />
+    <relation name="menu_items_category_id_fkey" type="fk" fq-name="restaurant.menu_items.menu_items_category_id_fkey" pk-ref="7" fk-ref="8" />
+    <relation name="restaurant_menu_items_restaurant_id_fkey" type="fk" fq-name="restaurant.restaurant_menu_items.restaurant_menu_items_restaurant_id_fkey" pk-ref="1" fk-ref="9" />
+    <relation name="restaurant_menu_items_menu_item_id_fkey" type="fk" fq-name="restaurant.restaurant_menu_items.restaurant_menu_items_menu_item_id_fkey" pk-ref="8" fk-ref="9" />
+    <relation name="orders_table_id_fkey" type="fk" fq-name="restaurant.orders.orders_table_id_fkey" pk-ref="3" fk-ref="10" />
+    <relation name="orders_employee_id_fkey" type="fk" fq-name="restaurant.orders.orders_employee_id_fkey" pk-ref="2" fk-ref="10" />
+    <relation name="orders_customer_id_fkey" type="fk" fq-name="restaurant.orders.orders_customer_id_fkey" pk-ref="4" fk-ref="10" />
+    <relation name="orders_reservation_id_fkey" type="fk" fq-name="restaurant.orders.orders_reservation_id_fkey" pk-ref="5" fk-ref="10" />
+    <relation name="order_items_order_id_fkey" type="fk" fq-name="restaurant.order_items.order_items_order_id_fkey" pk-ref="10" fk-ref="11" />
+    <relation name="order_items_restaurant_menu_item_id_fkey" type="fk" fq-name="restaurant.order_items.order_items_restaurant_menu_item_id_fkey" pk-ref="9" fk-ref="11" />
+    <relation name="payments_order_id_fkey" type="fk" fq-name="restaurant.payments.payments_order_id_fkey" pk-ref="10" fk-ref="12" />
+  </relations>
+</diagram>

@@ -18,7 +18,7 @@ docker compose up --build -d --wait
 
 - [Swagger](http://127.0.0.1:8000/docs), [OpenAPI](http://127.0.0.1:8000/openapi.json), [проверка API и БД](http://127.0.0.1:8000/health).
 - PostgreSQL доступен на `127.0.0.1:15432`. При конфликте портов задайте `API_PORT` и `DB_PORT` в `.env`.
-- При создании нового тома PostgreSQL выполняет миграции `001`–`004`, загружает `010_demo_data.sql` и создаёт прикладную роль с явными правами на используемые операции.
+- При создании нового тома PostgreSQL выполняет миграции `001`–`006`, загружает `010_demo_data.sql` и создаёт прикладную роль с явными правами на используемые операции.
 - `docker compose down` останавливает проект и сохраняет том. Скрипты первичной инициализации выполняются только для пустого тома. Для проверки новых миграций или прав используйте новый проект Compose с отдельными портами.
 
 ## Проверки
@@ -28,6 +28,8 @@ docker compose up --build -d --wait
 ```sh
 docker compose -p restaurant-api-check run --rm --build api-tests
 docker compose -p restaurant-api-check exec -T db sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f /workspace/database/tests/course_checks.sql'
+docker compose -p restaurant-api-check exec -T db sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f /workspace/database/tests/dima_checks.sql'
+docker compose -p restaurant-api-check exec -T db sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f /workspace/database/tests/report_checks.sql'
 docker compose -p restaurant-api-check down
 ```
 
@@ -43,5 +45,5 @@ docker compose exec -T db sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d 
 
 - [Сценарии Swagger и блок Саши к защите](docs/04-demo.md)
 - [Предметная область и модель данных](docs/02-data-model.md), [ER-диаграмма](docs/05-submission.md#er-диаграмма)
-- [Перечень материалов и вклад Саши](docs/05-submission.md)
+- [Перечень материалов и вклад участников](docs/05-submission.md)
 - [Пакетный импорт](database/import/batch_import_customers.sql), [SQL-аналитика](database/queries/analytics.sql), [план замеров](docs/03-performance.md)
