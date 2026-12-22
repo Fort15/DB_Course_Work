@@ -356,6 +356,7 @@ def popular_items(restaurant_id: int, limit: int = Query(10, ge=1, le=50)):
         cursor.execute(
             """SELECT m.name,SUM(oi.quantity) AS portions
                  FROM orders o JOIN dining_tables t USING(table_id) JOIN order_items oi USING(order_id)
+                 JOIN restaurant_menu_items rmi USING(restaurant_menu_item_id)
                  JOIN menu_items m USING(menu_item_id)
                 WHERE t.restaurant_id=%s AND o.status='completed'
                 GROUP BY m.menu_item_id,m.name ORDER BY portions DESC,m.name LIMIT %s""",

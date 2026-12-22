@@ -346,7 +346,6 @@ WITH available_offers AS (
 INSERT INTO order_items (
     order_id,
     line_number,
-    menu_item_id,
     restaurant_menu_item_id,
     quantity,
     unit_price
@@ -355,7 +354,6 @@ INSERT INTO order_items (
 SELECT
     o.order_id,
     line.line_number::smallint,
-    offer.menu_item_id,
     offer.restaurant_menu_item_id,
 
     (1 + ((o.order_id + line.line_number) % 3))::smallint,

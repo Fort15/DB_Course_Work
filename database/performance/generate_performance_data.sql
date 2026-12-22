@@ -98,12 +98,11 @@ performance_orders AS (
     WHERE o.order_number LIKE 'PERF-%'
 )
 INSERT INTO order_items (
-    order_id, line_number, menu_item_id, restaurant_menu_item_id, quantity, unit_price
+    order_id, line_number, restaurant_menu_item_id, quantity, unit_price
 )
 SELECT
     o.order_id,
     s.line_no::smallint,
-    m.menu_item_id,
     m.restaurant_menu_item_id,
     (1 + ((o.order_no + s.line_no) % 3))::smallint,
     m.current_price
