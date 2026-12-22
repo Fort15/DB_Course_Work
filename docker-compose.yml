@@ -19,6 +19,7 @@ services:
       - ./database/migrations/004_transactions.sql:/docker-entrypoint-initdb.d/004_transactions.sql:ro
       - ./database/migrations/005_order_item_and_audit.sql:/docker-entrypoint-initdb.d/005_order_item_and_audit.sql:ro
       - ./database/migrations/006_reports.sql:/docker-entrypoint-initdb.d/006_reports.sql:ro
+      - ./database/migrations/007_indexes.sql:/docker-entrypoint-initdb.d/007_indexes.sql:ro
       - ./database/seed/010_demo_data.sql:/docker-entrypoint-initdb.d/010_demo_data.sql:ro
       - ./database/init/999_create_app_role.sql:/docker-entrypoint-initdb.d/999_create_app_role.sql:ro
       - ./database:/workspace/database:ro
